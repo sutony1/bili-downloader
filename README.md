@@ -1,4 +1,4 @@
-# 视频下载助手 v0.4.0：B站 / 抖音 / YouTube / 语音转文字
+# 视频下载助手 v0.4.4：B站 / 抖音 / YouTube / 语音转文字
 
 新增“语音转文字”选项卡：打开手机 M4A、MP3、WAV 或视频文件，使用本机 NVIDIA GPU 与 Faster-Whisper large-v3 转写为 UTF-8 TXT。模型使用 INT8/FP16 计算，不会自动改用 CPU，也不会上传录音。界面支持中文、英语或自动识别，显示转写进度，可停止任务及打开结果。
 
@@ -12,13 +12,13 @@ TXT 保存在录音文件旁，文件名为“原文件名_转写.txt”，重�
 
 # 视频下载助手：B站 / 抖音 / YouTube
 
-用 Rust 编写的 Windows 桌面视频下载工具，当前版本为 **v0.4.0 试用版**。提供“B站下载”“抖音下载”“YouTube 下载”和“语音转文字”四个选项卡；三个下载平台分别保存网址、解析结果和本机网页登录状态。B站继续下载音视频并合并成 MP4；抖音和 YouTube 支持单条视频、可用画质选择和文件核验。
+用 Rust 编写的 Windows 桌面视频下载工具，当前版本为 **v0.4.4 试用版**。提供“B站下载”“抖音下载”“YouTube 下载”和“语音转文字”四个选项卡；三个下载平台分别保存网址、解析结果和本机网页登录状态。B站继续下载音视频并合并成 MP4；抖音和 YouTube 支持单条视频、可用画质选择和文件核验。
 
 新增抖音功能前的稳定版已保存为 [pre-douyin-v0.1.6 回退标签](https://github.com/sutony1/bili-downloader/tree/pre-douyin-v0.1.6)。仍需原版时，可下载 [v0.1.6 稳定版](https://github.com/sutony1/bili-downloader/releases/tag/v0.1.6)。
 
 ## 在另一台电脑直接运行
 
-1. 从 [v0.4.0 发布页](https://github.com/sutony1/bili-downloader/releases/tag/v0.4.0) 下载 Windows x64 ZIP 并完整解压。
+1. 从 [GitHub 最新发布页](https://github.com/sutony1/bili-downloader/releases/latest) 下载 Windows x64 ZIP 并完整解压。
 2. 按下面的“准备 WebView2”步骤安装或确认已有浏览器运行组件。
 3. 按下面的“准备 FFmpeg 和 FFprobe”步骤，将两个 EXE 放在下载助手旁边。
 4. 双击 `bili-downloader.exe`，选择对应平台的选项卡。需要登录时点击“登录 / 显示浏览器”，在对应的官方网页操作。B站支持扫码或 QQ 登录；抖音按网页提示扫码或手机号登录。**各平台登录独立，换电脑需要首次登录。YouTube 公开视频通常无需登录；需要账号时才勾选使用登录状态。**
@@ -32,8 +32,8 @@ TXT 保存在录音文件旁，文件名为“原文件名_转写.txt”，重�
 
 新增 YouTube 功能前的 v0.2.0 已保存为 [pre-youtube-v0.2.0 回退标签](https://github.com/sutony1/bili-downloader/tree/pre-youtube-v0.2.0)，可继续下载 [v0.2.0 版本](https://github.com/sutony1/bili-downloader/releases/tag/v0.2.0)。
 
-1. 解压程序后，双击同目录的 **准备YouTube组件.cmd**。脚本 `prepare-youtube.ps1` 会从官方 GitHub 下载 yt-dlp 2026.08.19 和 Deno 2.9.7，核对 SHA256 后将 `yt-dlp.exe`、`deno.exe` 放到程序旁边，不需管理员权限，也不修改环境变量。组件约数十 MB，需能够访问 GitHub。
-2. 如果脚本下载失败，可从 [yt-dlp 官方发布页](https://github.com/yt-dlp/yt-dlp/releases) 下载 **yt-dlp.exe**；从 [Deno 官方发布页](https://github.com/denoland/deno/releases) 下载 **deno-x86_64-pc-windows-msvc.zip**，解压出 **deno.exe**，两者放在 `bili-downloader.exe` 旁边。已有 Node.js 22+ 时程序也能调用 Node；FFmpeg / FFprobe 仍按下文准备。
+1. v0.4.4 起，Windows x64 ZIP 已包含 yt-dlp 2026.11.23 和 Deno 2.9.7，无需另装 Node.js 或运行组件准备脚本。请完整解压，保留两个组件与主程序在同一文件夹。
+2. 若组件缺失，可双击同目录的 **准备YouTube组件.cmd**，脚本会从上游 GitHub 下载固定版本并校验 SHA256。FFmpeg / FFprobe 仍按下文准备。组件许可证和源码见 [THIRD-PARTY.md](THIRD-PARTY.md)。
 3. 在“YouTube 下载”选项卡粘贴视频链接，点击“解析视频”，选择画质后下载。支持 `youtube.com/watch?v=...`、`youtu.be/...`、Shorts；带播放列表参数的单条视频只下载该视频。暂不支持整个播放列表、正在直播或未开播的视频。
 4. 画质按分辨率、帧率排序，同等画质优先 H.264；下拉框标明编码及容器。MP4 版本直接保存或与原音轨合并，WebM 视频轨保存为 MKV，均不重新压缩。FFprobe 检查所选分辨率、完整时长与音轨。
 5. 公开视频优先不登录直接解析；需要账号时点击“登录 / 显示浏览器”，在官方网页登录后勾选 **使用本程序中保存的 YouTube 登录状态**，再解析。Google 可能限制内置浏览器登录，受限视频、地区权限、验证及 PO Token 场景尚未全面覆盖；不要把公开视频测试通过理解为所有账号视频都能下载。
@@ -142,7 +142,7 @@ cargo build --release --locked
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-输出 ZIP 位于 `dist`。打包脚本只包含程序、README 和使用说明，不包含 FFmpeg、yt-dlp/Deno 二进制、浏览器配置或测试视频。
+输出 ZIP 位于 `dist`。打包脚本包含程序、使用文档、yt-dlp、Deno 和组件许可证。构建时会从上游 GitHub 下载并校验组件；发布包不包含 FFmpeg、浏览器配置或测试视频。
 
 ## 验证与排错
 

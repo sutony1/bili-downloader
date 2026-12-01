@@ -16,6 +16,8 @@ use std::{
     },
     time::{Duration, Instant},
 };
+use tao::platform::windows::{IconExtWindows, WindowBuilderExtWindows};
+use tao::window::Icon;
 use tao::{
     dpi::LogicalSize,
     event::{Event, WindowEvent},
@@ -183,8 +185,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let media_smoke = std::env::args().any(|x| x == "--media-smoke-test");
     let events = EventLoopBuilder::<Msg>::with_user_event().build();
     let proxy = events.create_proxy();
+    let app_icon = Icon::from_resource(1, None).ok();
     let window = WindowBuilder::new()
-        .with_title("视频下载助手 v0.4.3 试用版")
+        .with_window_icon(app_icon.clone())
+        .with_taskbar_icon(app_icon)
+        .with_title("视频下载助手 v0.4.4 试用版")
         .with_visible(
             !media_smoke
                 && transcript_test.is_none()

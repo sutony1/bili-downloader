@@ -1,4 +1,4 @@
-﻿param([string]$Destination = $PSScriptRoot)
+﻿param([string]$Destination = $PSScriptRoot, [switch]$IncludeLicenses)
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $taskRoot = [IO.Path]::GetFullPath($Destination)
@@ -14,7 +14,7 @@ function Get-VerifiedFile([string]$Url, [string]$Path, [string]$Sha256) {
     if ((Get-FileHash -LiteralPath $taskDownload -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Sha256) { throw 'SHA256 校验不一致，未安装下载的文件。' }
     Move-Item -LiteralPath $taskDownload -Destination $Path -Force
 }
-Get-VerifiedFile 'https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp.exe' (Join-Path $taskRoot 'yt-dlp.exe') '66674953fe251b89f4d08c5f0e35e0728679bd67ab3d7d05c0562af101dd3e7a'
+Get-VerifiedFile 'https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp.exe' (Join-Path $taskRoot 'yt-dlp.exe') '622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c'
 $taskZip = Join-Path $taskRoot 'deno-runtime.zip'
 Get-VerifiedFile 'https://github.com/denoland/deno/releases/download/v2.9.7/deno-x86_64-pc-windows-msvc.zip' $taskZip 'a0c3101b4158d1dfb7d6a78a7bf0f3de80c96bb423c152beec8beb22786f2238'
 $taskExtract = Join-Path $taskRoot 'deno-runtime-extracted'
@@ -27,4 +27,8 @@ Remove-Item -LiteralPath $taskZip
 if ($LASTEXITCODE -ne 0) { throw 'yt-dlp 无法启动' }
 & (Join-Path $taskRoot 'deno.exe') --version
 if ($LASTEXITCODE -ne 0) { throw 'Deno 无法启动' }
+if ($IncludeLicenses) {
+    Get-VerifiedFile 'https://raw.githubusercontent.com/yt-dlp/yt-dlp/6f73a8d1664a58cdef8c25f01ffb5ab9cf730408/THIRD_PARTY_LICENSES.txt' (Join-Path $taskRoot 'yt-dlp-LICENSE.txt') '510233b06ab5222b087d3384ac82ee3f369fde9991fb71e08175d88b72383584'
+    Get-VerifiedFile 'https://raw.githubusercontent.com/denoland/deno/v2.9.7/LICENSE.md' (Join-Path $taskRoot 'Deno-LICENSE.md') 'f62497fffecc0852960c8d3e6934b9db86d16396e9b604072e923892cae3a588'
+}
 Write-Output 'YouTube 组件准备完成，重新打开下载助手即可。FFmpeg / FFprobe 仍按 README 准备。'

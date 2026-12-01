@@ -1,4 +1,4 @@
-视频下载助手 v0.4.0 试用版
+视频下载助手 v0.4.4 试用版
 
 新增“语音转文字”：打开手机录音（M4A、MP3、WAV等）或视频 → 选择语言（默认中文）→ 开始转写。
 使用本机 NVIDIA GPU、Faster-Whisper large-v3、INT8/FP16 计算，不上传录音，不自动改用 CPU。
@@ -7,5 +7,5 @@ TXT 与录音保存在同一文件夹，重名自动编号。可停止转写、�
 需要 Python 3.11/3.12、兼容 CUDA 12 的 NVIDIA 驱动、FFmpeg；脚本下载 large-v3 模型约3GB。
 自动转写未做说话人分离；人名、地名、数字请对照录音核对。
 
-B站、抖音、YouTube 下载功能沿用 v0.3.2。换电脑仍需准备 WebView2、FFmpeg/FFprobe；YouTube 运行“准备YouTube组件.cmd”。
+B站、抖音、YouTube 下载功能沿用 v0.3.2。换电脑仍需准备 WebView2、FFmpeg/FFprobe；Windows x64 ZIP 已包含 YouTube 所需的 yt-dlp 2026.11.23 和 Deno，完整解压后即可使用。
 详细说明见 README.md。正式转写时不需要联网，首次准备依赖/模型需要联网。
